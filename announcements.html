@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camp Announcements | High Rock Bible Camp</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      color: #262779;
+      background:
+        linear-gradient(rgba(255,255,255,.78), rgba(255,255,255,.78)),
+        url("camp-background.JPG") center center / cover fixed;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 20px auto;
+      padding: 25px;
+      background: rgba(255,255,255,.94);
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.2);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      max-width: 100px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 5px 0;
+      font-size: 28px;
+    }
+
+    .tagline {
+      color: #5c5fd1;
+      margin-top: 5px;
+    }
+
+    h2 {
+      color: #3737a7;
+      border-bottom: 3px solid #a4a2e3;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+
+    .announcement {
+      background: #f3f3fc;
+      border-left: 5px solid #5c5fd1;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    .announcement.important {
+      border-left-color: #d69b20;
+      background: #fff9e9;
+    }
+
+    .announcement h3 {
+      margin: 0 0 7px;
+      color: #262779;
+      font-size: 19px;
+    }
+
+    .date {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .announcement p {
+      line-height: 1.5;
+      margin: 0;
+      color: #333;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 25px 15px;
+      color: #555;
+      background: #f3f3fc;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .home-button {
+      display: block;
+      max-width: 260px;
+      margin: 30px auto 5px;
+      padding: 13px 18px;
+      text-align: center;
+      text-decoration: none;
+      color: white;
+      background: #262779;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .home-button:hover {
+      background: #3737a7;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #666;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <img src="logo.png" alt="High Rock Bible Camp Logo" class="logo">
+      <h1>Camp Announcements</h1>
+      <div class="tagline">Stay Connected with High Rock Bible Camp</div>
+    </header>
+
+    <h2>Latest Announcements</h2>
+
+    <div id="latest">
+      <div class="empty">
+        There are no new announcements right now.
+        Please check back for camp news and important updates!
+      </div>
+    </div>
+
+    <h2>Previous Announcements</h2>
+
+    <div id="archive">
+      <div class="empty">
+        Previous announcements will appear here.
+      </div>
+    </div>
+
+    <a class="home-button"
+       href="https://highrockbiblecamp.github.io/highrock-app-home/">
+      Back to Camp Home
+    </a>
+
+    <footer>
+      High Rock Bible Camp<br>
+      Faith, Fun, and Fellowship
+    </footer>
+
+  </main>
+
+  <script>
+    /*
+      TO ADD AN ANNOUNCEMENT:
+
+      Copy an announcement entry below and replace the example
+      information with your own.
+
+      Put the newest announcement FIRST.
+
+      Set important: true to highlight an important announcement.
+    */
+
+    const announcements = [
+      /*
+      {
+        title: "Example Announcement",
+        date: "December 29, 2026",
+        message: "Put your announcement message here.",
+        important: true
+      },
+      */
+    ];
+
+    const latest = document.getElementById("latest");
+    const archive = document.getElementById("archive");
+
+    function createAnnouncement(item) {
+      const card = document.createElement("article");
+      card.className = item.important
+        ? "announcement important"
+        : "announcement";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.title;
+
+      const date = document.createElement("div");
+      date.className = "date";
+      date.textContent = item.date;
+
+      const message = document.createElement("p");
+      message.textContent = item.message;
+
+      card.append(heading, date, message);
+      return card;
+    }
+
+    if (announcements.length > 0) {
+      latest.innerHTML = "";
+      archive.innerHTML = "";
+
+      latest.appendChild(createAnnouncement(announcements[0]));
+
+      if (announcements.length > 1) {
+        announcements.slice(1).forEach(item => {
+          archive.appendChild(createAnnouncement(item));
+        });
+      } else {
+        archive.innerHTML =
+          '<div class="empty">Older announcements will appear here.</div>';
+      }
+    }
+  </script>
+</body>
+</html>
